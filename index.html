@@ -293,8 +293,6 @@ footer p{margin:6px 0}
 <footer>
   <div class="wrap narrow">
     <p><b>Como Iniciar no Bonsai</b> é um produto digital do canal SenseiBonsai (<a href="https://www.youtube.com/@SenseiBonsai">youtube.com/@SenseiBonsai</a>).</p>
-    <p>Responsável: <span data-cfg="nome_comercial"></span> <span data-cfg="documento"></span></p>
-    <p>Endereço físico do fornecedor: <span data-cfg="endereco"></span></p>
     <p>Suporte ao comprador: <span data-cfg="suporte_email"></span></p>
     <p><b>Entrega:</b> produto digital em PDF, liberado pela Kiwify após a confirmação do pagamento.</p>
     <p><b>Cancelamento e reembolso:</b> garantia de 7 dias a partir da compra, solicitada pela Kiwify, conforme o direito de arrependimento do Código de Defesa do Consumidor (art. 49).</p>
@@ -309,7 +307,7 @@ footer p{margin:6px 0}
   var C = window.SENSEI_CONFIG || {};
   var validCheckout = false;
   try { var u = new URL(C.checkout); validCheckout = u.protocol === "https:" && u.hostname === "pay.kiwify.com.br" && u.pathname.length > 1; } catch (_) {}
-  var ready = ["nome_comercial", "documento", "endereco", "suporte_email"].every(function(k) { return typeof C[k] === "string" && C[k].trim().length > 0; });
+  var ready = ["suporte_email"].every(function(k) { return typeof C[k] === "string" && C[k].trim().length > 0; });
   var emailOK = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(C.suporte_email || "");
   var ok = validCheckout && ready && emailOK;
   document.querySelectorAll("[data-checkout]").forEach(function (b) {
